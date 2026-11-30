@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'screens/onboarding1.dart';
+import 'package:flutter/material.dart';
 
 void main() {
   runApp(const EventoraApp());

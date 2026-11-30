@@ -46,6 +46,21 @@ class _HomeScreenState extends State<HomeScreen> {
     'Workshop',
   ];
 
+  // --- Navigation Helpers ---
+  void _openAllEvents() {
+    Navigator.push(
+      context,
+      MaterialPageRoute(builder: (_) => const AllEventsScreen()),
+    );
+  }
+
+  void _openCreateEvent() {
+    Navigator.push(
+      context,
+      MaterialPageRoute(builder: (_) => const CreateNewEventScreen()),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -65,13 +80,13 @@ class _HomeScreenState extends State<HomeScreen> {
               const SizedBox(height: 26),
 
               // 3. Categories Section
-              _buildSectionHeader('Categories', 'See all'),
+              _buildSectionHeader('Categories', 'See all', onActionTap: _openAllEvents),
               const SizedBox(height: 14),
               _buildCategoriesList(),
               const SizedBox(height: 26),
 
               // 4. Upcoming Events Section
-              _buildSectionHeader('Upcoming Events', 'See all →'),
+              _buildSectionHeader('Upcoming Events', 'See all →', onActionTap: _openAllEvents),
               const SizedBox(height: 14),
               _buildEventCard(
                 badgeText: 'Live in 3 days',
@@ -222,7 +237,11 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   // --- Section Title + Action Row ---
-  Widget _buildSectionHeader(String title, String actionText) {
+  Widget _buildSectionHeader(
+    String title,
+    String actionText, {
+    VoidCallback? onActionTap,
+  }) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
@@ -235,7 +254,7 @@ class _HomeScreenState extends State<HomeScreen> {
           ),
         ),
         GestureDetector(
-          onTap: () {},
+          onTap: onActionTap,
           child: Text(
             actionText,
             style: const TextStyle(
@@ -441,6 +460,7 @@ class _HomeScreenState extends State<HomeScreen> {
             title: 'Create Event',
             subtitle: 'Plan new',
             isFilledIcon: false,
+            onTap: _openCreateEvent,
           ),
         ),
         const SizedBox(width: 12),
@@ -450,6 +470,7 @@ class _HomeScreenState extends State<HomeScreen> {
             title: 'Guests',
             subtitle: 'Manage list',
             isFilledIcon: true,
+            onTap: _openAllEvents,
           ),
         ),
         const SizedBox(width: 12),
@@ -459,6 +480,7 @@ class _HomeScreenState extends State<HomeScreen> {
             title: 'Budget',
             subtitle: 'Track spend',
             isFilledIcon: true,
+            onTap: _openAllEvents,
           ),
         ),
       ],
@@ -470,41 +492,45 @@ class _HomeScreenState extends State<HomeScreen> {
     required String title,
     required String subtitle,
     required bool isFilledIcon,
+    VoidCallback? onTap,
   }) {
-    return Container(
-      padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 8),
-      decoration: BoxDecoration(
-        color: cardColor,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: borderColor),
-      ),
-      child: Column(
-        children: [
-          Icon(
-            icon,
-            color: isFilledIcon ? goldAccent : const Color(0xFFD6C7B2),
-            size: 28,
-          ),
-          const SizedBox(height: 10),
-          Text(
-            title,
-            textAlign: TextAlign.center,
-            style: const TextStyle(
-              color: Colors.white,
-              fontSize: 13,
-              fontWeight: FontWeight.w600,
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 8),
+        decoration: BoxDecoration(
+          color: cardColor,
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(color: borderColor),
+        ),
+        child: Column(
+          children: [
+            Icon(
+              icon,
+              color: isFilledIcon ? goldAccent : const Color(0xFFD6C7B2),
+              size: 28,
             ),
-          ),
-          const SizedBox(height: 3),
-          Text(
-            subtitle,
-            textAlign: TextAlign.center,
-            style: const TextStyle(
-              color: mutedText,
-              fontSize: 11,
+            const SizedBox(height: 10),
+            Text(
+              title,
+              textAlign: TextAlign.center,
+              style: const TextStyle(
+                color: Colors.white,
+                fontSize: 13,
+                fontWeight: FontWeight.w600,
+              ),
             ),
-          ),
-        ],
+            const SizedBox(height: 3),
+            Text(
+              subtitle,
+              textAlign: TextAlign.center,
+              style: const TextStyle(
+                color: mutedText,
+                fontSize: 11,
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -536,6 +562,9 @@ class _HomeScreenState extends State<HomeScreen> {
                 setState(() {
                   selectedNavIndex = index;
                 });
+                if (index == 1 || index == 2) {
+                  _openAllEvents();
+                }
               },
               behavior: HitTestBehavior.opaque,
               child: Column(
@@ -562,6 +591,30 @@ class _HomeScreenState extends State<HomeScreen> {
           }),
         ),
       ),
+    );
+  }
+}
+
+class AllEventsScreen extends StatelessWidget {
+  const AllEventsScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text('All Events')),
+      body: const Center(child: Text('All Events Screen')),
+    );
+  }
+}
+
+class CreateNewEventScreen extends StatelessWidget {
+  const CreateNewEventScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text('Create New Event')),
+      body: const Center(child: Text('Create New Event Screen')),
     );
   }
 }

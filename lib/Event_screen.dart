@@ -79,6 +79,21 @@ class _AllEventsScreenState extends State<AllEventsScreen> {
     },
   ];
 
+  // --- Navigation Helpers ---
+  void _openCreateEvent() {
+    Navigator.push(
+      context,
+      MaterialPageRoute(builder: (_) => const CreateNewEventScreen()),
+    );
+  }
+
+  void _openHomeScreen() {
+    Navigator.push(
+      context,
+      MaterialPageRoute(builder: (_) => const HomeScreen()),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     // Filter logic for Tabs & Search Bar
@@ -141,9 +156,7 @@ class _AllEventsScreenState extends State<AllEventsScreen> {
         width: 58,
         height: 58,
         child: FloatingActionButton(
-          onPressed: () {
-            // Add new event navigation here
-          },
+          onPressed: _openCreateEvent,
           backgroundColor: goldAccent,
           elevation: 6,
           shape: const CircleBorder(),
@@ -510,6 +523,9 @@ class _AllEventsScreenState extends State<AllEventsScreen> {
                 setState(() {
                   selectedNavIndex = index;
                 });
+                if (index == 0) {
+                  _openHomeScreen();
+                }
               },
               behavior: HitTestBehavior.opaque,
               child: Column(
@@ -536,6 +552,30 @@ class _AllEventsScreenState extends State<AllEventsScreen> {
           }),
         ),
       ),
+    );
+  }
+}
+
+class CreateNewEventScreen extends StatelessWidget {
+  const CreateNewEventScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text('Create New Event')),
+      body: const Center(child: Text('Create New Event Screen')),
+    );
+  }
+}
+
+class HomeScreen extends StatelessWidget {
+  const HomeScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text('Home')),
+      body: const Center(child: Text('Home Screen')),
     );
   }
 }

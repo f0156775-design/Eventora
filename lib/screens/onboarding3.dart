@@ -10,36 +10,36 @@ class Onboarding3 extends StatelessWidget {
     return Scaffold(
       backgroundColor: const Color(0xFF171021),
       body: SafeArea(
-        child: Center(
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 420),
-            child: SingleChildScrollView(
+        child: SingleChildScrollView(
+          child: Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 420),
               child: Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 24),
                 child: Column(
                   children: [
-                    const SizedBox(height: 10),
+                    const SizedBox(height: 20),
 
-                    // === بیچ والا بجٹ چارٹ - ویسا ہی ===
+                    // === بیچ والا بجٹ چارٹ - ویسا ہی ہے ===
                     SizedBox(
-                      height: 300,
+                      height: 260,
                       width: double.infinity,
                       child: Stack(
                         alignment: Alignment.center,
                         clipBehavior: Clip.none,
                         children: [
                           SizedBox(
-                            width: 230, height: 230,
+                            width: 210, height: 210,
                             child: CustomPaint(painter: _BudgetPainter()),
                           ),
                           Container(
-                            width: 105, height: 105,
+                            width: 95, height: 95,
                             decoration: BoxDecoration(
                               color: const Color(0xFF171021),
                               shape: BoxShape.circle,
                               border: Border.all(color: Colors.white12),
                             ),
-                            child: const Icon(Icons.account_balance_wallet_outlined, color: Color(0xFFD9B45B), size: 52),
+                            child: const Icon(Icons.account_balance_wallet_outlined, color: Color(0xFFD9B45B), size: 48),
                           ),
                           const Positioned(
                             top: 6, right: 18,
@@ -47,25 +47,23 @@ class Onboarding3 extends StatelessWidget {
                               children: [
                                 Text('\$2,450', style: TextStyle(color: Color(0xFFD9B45B), fontSize: 13, fontWeight: FontWeight.w600)),
                                 SizedBox(height: 2),
-                                Icon(Icons.pie_chart, color: Color(0xFFD9B45B), size: 42),
+                                Icon(Icons.pie_chart, color: Color(0xFFD9B45B), size: 38),
                               ],
                             ),
                           ),
-                          // Venue - اب سرکل سے ہٹ کر سائیڈ پر ہے، اوپر اور باہر
-                          Positioned(top: 12, left: -8, child: _budgetChip(Icons.notifications_none, 'Venue', '\$1,200')),
-                          Positioned(bottom: 26, right: -4, child: _budgetChip(Icons.calendar_month_outlined, 'Catering', '\$850', isGreen: true)),
-                          // Decor - اب سرکل سے ہٹ کر سائیڈ پر ہے، نیچے اور باہر
+                          Positioned(top: 10, left: -8, child: _budgetChip(Icons.notifications_none, 'Venue', '\$1,200')),
+                          Positioned(bottom: 12, right: -14, child: _budgetChip(Icons.calendar_month_outlined, 'Catering', '\$850', isGreen: true)),
                           Positioned(bottom: 6, left: -8, child: _budgetChip(Icons.star_border, 'Decor', '\$400')),
                           Positioned(
-                            bottom: 76, left: 10,
+                            bottom: 68, left: 10,
                             child: Row(
                               crossAxisAlignment: CrossAxisAlignment.end,
                               children: [
-                                Container(width: 12, height: 22, color: const Color(0xFFD9B45B)),
+                                Container(width: 11, height: 20, color: const Color(0xFFD9B45B)),
                                 const SizedBox(width: 3),
-                                Container(width: 12, height: 34, color: const Color(0xFFE8D18A)),
+                                Container(width: 11, height: 30, color: const Color(0xFFE8D18A)),
                                 const SizedBox(width: 3),
-                                Container(width: 12, height: 44, color: const Color(0xFF6BB8B8)),
+                                Container(width: 11, height: 40, color: const Color(0xFF6BB8B8)),
                               ],
                             ),
                           ),
@@ -73,50 +71,86 @@ class Onboarding3 extends StatelessWidget {
                       ),
                     ),
 
-                    const SizedBox(height: 16),
+                    const SizedBox(height: 12),
                     const Text(
                       'Stay On Budget',
                       textAlign: TextAlign.center,
-                      style: TextStyle(color: Colors.white, fontSize: 36, fontWeight: FontWeight.w500, fontFamily: 'serif'),
+                      style: TextStyle(color: Colors.white, fontSize: 34, fontWeight: FontWeight.w500, fontFamily: 'serif'),
                     ),
-                    const SizedBox(height: 12),
+                    const SizedBox(height: 10),
                     const Text(
                       'Monitor expenses in real time and keep your event costs under control.',
                       textAlign: TextAlign.center,
                       style: TextStyle(color: Color(0xFFB9A8C9), fontSize: 15, height: 1.4),
                     ),
-                    const SizedBox(height: 28),
+                    const SizedBox(height: 30),
 
-                    GestureDetector(
-                      onTap: () {
-                        Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => const LoginScreen()));
-                      },
-                      child: Container(
-                        width: double.infinity,
-                        padding: const EdgeInsets.symmetric(vertical: 15),
-                        decoration: BoxDecoration(
-                          color: const Color(0xFFD9B45B),
-                          borderRadius: BorderRadius.circular(14),
-                        ),
-                        child: const Text(
-                          'Get Started',
-                          textAlign: TextAlign.center,
-                          style: TextStyle(color: Colors.black, fontSize: 20, fontWeight: FontWeight.w600),
-                        ),
-                      ),
-                    ),
-                    const SizedBox(height: 22),
+                    // === نیچے والا حصہ - اب Manage Guests والا اسٹائل ===
                     Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        Container(width: 11, height: 11, decoration: BoxDecoration(color: Colors.transparent, shape: BoxShape.circle, border: Border.all(color: Colors.white38))),
-                        const SizedBox(width: 8),
-                        Container(width: 11, height: 11, decoration: BoxDecoration(color: Colors.white24, shape: BoxShape.circle, border: Border.all(color: Colors.white38))),
-                        const SizedBox(width: 8),
-                        Container(width: 22, height: 11, decoration: BoxDecoration(color: const Color(0xFFD9B45B), borderRadius: BorderRadius.circular(10))),
+                        // SKIP - گرے ہائی لائٹڈ بٹن
+                        GestureDetector(
+                          onTap: () {
+                            Navigator.pushReplacementNamed(context, '/home');
+                          },
+                          child: Container(
+                            padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
+                            decoration: BoxDecoration(
+                              color: const Color(0xFFCFC8E0),
+                              borderRadius: BorderRadius.circular(12),
+                            ),
+                            child: const Text(
+                              'Skip',
+                              style: TextStyle(color: Colors.black, fontSize: 15, fontWeight: FontWeight.w600),
+                            ),
+                          ),
+                        ),
+
+                        // بیچ میں ڈاٹس
+                        Row(
+                          children: [
+                            Container(width: 11, height: 11, decoration: BoxDecoration(color: Colors.transparent, shape: BoxShape.circle, border: Border.all(color: Colors.white38))),
+                            const SizedBox(width: 8),
+                            Container(width: 11, height: 11, decoration: BoxDecoration(color: Colors.white24, shape: BoxShape.circle, border: Border.all(color: Colors.white38))),
+                            const SizedBox(width: 8),
+                            Container(width: 22, height: 11, decoration: BoxDecoration(color: const Color(0xFFD9B45B), borderRadius: BorderRadius.circular(10))),
+                          ],
+                        ),
+
+                        // NEXT - گولڈن ہائی لائٹڈ بٹن
+                        GestureDetector(
+                          onTap: () {
+                            Navigator.pushReplacement(
+                              context,
+                              MaterialPageRoute(builder: (context) => const LoginScreen()),
+                            );
+                          },
+                          child: Container(
+                            padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
+                            decoration: BoxDecoration(
+                              gradient: const LinearGradient(
+                                colors: [Color(0xFFF5E6C8), Color(0xFFD9B45B)],
+                                begin: Alignment.topLeft,
+                                end: Alignment.bottomRight,
+                              ),
+                              borderRadius: BorderRadius.circular(30),
+                            ),
+                            child: const Row(
+                              children: [
+                                Text(
+                                  'Next',
+                                  style: TextStyle(color: Colors.black, fontSize: 15, fontWeight: FontWeight.w600),
+                                ),
+                                SizedBox(width: 6),
+                                Icon(Icons.arrow_forward, color: Colors.black, size: 18),
+                              ],
+                            ),
+                          ),
+                        ),
                       ],
                     ),
-                    const SizedBox(height: 16),
+                    const SizedBox(height: 20),
                   ],
                 ),
               ),

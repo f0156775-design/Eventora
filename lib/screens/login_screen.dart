@@ -12,11 +12,44 @@ class _LoginScreenState extends State<LoginScreen> {
   final TextEditingController _passwordController = TextEditingController();
   bool _isPasswordVisible = false;
 
+  // نیچے ایرر دکھانے کے لیے
+  String? _emailError;
+  String? _passwordError;
+
   @override
   void dispose() {
     _emailController.dispose();
     _passwordController.dispose();
     super.dispose();
+  }
+
+  // === Get Started والا فنکشن ===
+  void _handleLogin() {
+    final email = _emailController.text.trim();
+    final password = _passwordController.text.trim();
+
+    setState(() {
+      _emailError = null;
+      _passwordError = null;
+
+      // 1. ای میل چیک
+      if (email.isEmpty || !email.contains('@') || !email.contains('.')) {
+        _emailError = 'Please enter a valid email';
+      }
+
+      // 2. پاسورڈ چیک - کم از کم 6 لفظ ہونے چاہیے
+      if (password.isEmpty || password.length < 6) {
+        _passwordError = 'Please enter a valid password';
+      }
+    });
+
+    // اگر دونوں میں سے کوئی ایک بھی غلط ہے تو آگے مت جاؤ
+    if (_emailError != null || _passwordError != null) {
+      return;
+    }
+
+    // اگر دونوں صحیح ہیں تو اگلی سکرین پر جاؤ
+    Navigator.pushReplacementNamed(context, '/home');
   }
 
   @override
@@ -30,30 +63,31 @@ class _LoginScreenState extends State<LoginScreen> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               const SizedBox(height: 10),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  IconButton(
-                    onPressed: () {
-                      Navigator.pop(context);
-                    },
-                    icon: const Icon(
-                      Icons.arrow_back,
-                      color: Color(0xFF8A87A3),
-                    ),
+              const Center(
+                child: Text(
+                  'EVENTORA',
+                  style: TextStyle(
+                    color: Color(0xFFD4AF37),
+                    fontSize: 14,
+                    letterSpacing: 3,
+                    fontWeight: FontWeight.w300,
                   ),
-                  const Text(
-                    'EVENTORA',
-                    style: TextStyle(
-                      color: Color(0xFFD4AF37),
-                      fontSize: 14,
-                      letterSpacing: 3,
-                      fontWeight: FontWeight.w300,
-                    ),
-                  ),
-                ],
+                ),
               ),
-              const SizedBox(height: 30),
+              const SizedBox(height: 8),
+              Align(
+                alignment: Alignment.centerLeft,
+                child: IconButton(
+                  onPressed: () {
+                    Navigator.pop(context);
+                  },
+                  icon: const Icon(
+                    Icons.arrow_back,
+                    color: Color(0xFF8A87A3),
+                  ),
+                ),
+              ),
+              const SizedBox(height: 14),
               const Text(
                 'Welcome Back!',
                 style: TextStyle(
@@ -85,6 +119,11 @@ class _LoginScreenState extends State<LoginScreen> {
                 controller: _emailController,
                 keyboardType: TextInputType.emailAddress,
                 style: const TextStyle(color: Colors.white),
+                onChanged: (_) {
+                  if (_emailError != null) {
+                    setState(() => _emailError = null);
+                  }
+                },
                 decoration: InputDecoration(
                   hintText: 'Enter your email',
                   hintStyle: const TextStyle(color: Color(0xFF8A87A3)),
@@ -100,6 +139,15 @@ class _LoginScreenState extends State<LoginScreen> {
                   ),
                 ),
               ),
+              // === ای میل کے نیچے ایرر ===
+              if (_emailError != null)
+                Padding(
+                  padding: const EdgeInsets.only(top: 8, left: 4),
+                  child: Text(
+                    _emailError!,
+                    style: const TextStyle(color: Colors.redAccent, fontSize: 13),
+                  ),
+                ),
               const SizedBox(height: 20),
               const Text(
                 'Password',
@@ -114,6 +162,11 @@ class _LoginScreenState extends State<LoginScreen> {
                 controller: _passwordController,
                 obscureText: !_isPasswordVisible,
                 style: const TextStyle(color: Colors.white),
+                onChanged: (_) {
+                  if (_passwordError != null) {
+                    setState(() => _passwordError = null);
+                  }
+                },
                 decoration: InputDecoration(
                   hintText: 'Enter your password',
                   hintStyle: const TextStyle(color: Color(0xFF8A87A3)),
@@ -142,85 +195,42 @@ class _LoginScreenState extends State<LoginScreen> {
                   ),
                 ),
               ),
-              const SizedBox(height: 16),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Row(
-                    children: [
-                      SizedBox(
-                        width: 22,
-                        height: 22,
-                        child: Checkbox(
-                          value: _isPasswordVisible,
-                          onChanged: (value) {
-                            setState(() {
-                              _isPasswordVisible = value ?? false;
-                            });
-                          },
-                          activeColor: const Color(0xFFD4AF37),
-                          checkColor: const Color(0xFF12101E),
-                          side: const BorderSide(color: Color(0xFF8A87A3)),
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(5),
-                          ),
-                        ),
-                      ),
-                      const SizedBox(width: 8),
-                      const Text(
-                        'Show Password',
-                        style: TextStyle(
-                          color: Color(0xFFB8B5D1),
-                          fontSize: 13,
-                        ),
-                      ),
-                    ],
+              // === پاسورڈ کے نیچے ایرر ===
+              if (_passwordError != null)
+                Padding(
+                  padding: const EdgeInsets.only(top: 8, left: 4),
+                  child: Text(
+                    _passwordError!,
+                    style: const TextStyle(color: Colors.redAccent, fontSize: 13),
                   ),
-                  TextButton(
-                    onPressed: () {
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (context) => const ForgotPasswordScreen(),
-                        ),
-                      );
-                    },
-                    child: const Text(
-                      'Forgot Password?',
-                      style: TextStyle(
-                        color: Color(0xFFD4AF37),
-                        fontSize: 13,
+                ),
+              const SizedBox(height: 16),
+              Align(
+                alignment: Alignment.centerRight,
+                child: TextButton(
+                  onPressed: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => const ForgotPasswordScreen(),
                       ),
+                    );
+                  },
+                  child: const Text(
+                    'Forgot Password?',
+                    style: TextStyle(
+                      color: Color(0xFFD4AF37),
+                      fontSize: 13,
                     ),
                   ),
-                ],
+                ),
               ),
               const SizedBox(height: 24),
               SizedBox(
                 width: double.infinity,
                 height: 56,
                 child: ElevatedButton(
-                  onPressed: () {
-                    if (_emailController.text.isEmpty ||
-                        _passwordController.text.isEmpty) {
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(
-                          content: Text('Please enter email & password'),
-                          backgroundColor: Colors.redAccent,
-                        ),
-                      );
-                    } else {
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(
-                          content: Text('Login Successful!'),
-                          backgroundColor: Color(0xFFD4AF37),
-                        ),
-                      );
-                      Future.delayed(const Duration(seconds: 1), () {
-                        Navigator.pushReplacementNamed(context, '/home');
-                      });
-                    }
-                  },
+                  onPressed: _handleLogin,
                   style: ElevatedButton.styleFrom(
                     backgroundColor: const Color(0xFFD4AF37),
                     shape: RoundedRectangleBorder(
@@ -233,49 +243,6 @@ class _LoginScreenState extends State<LoginScreen> {
                       color: Color(0xFF12101E),
                       fontSize: 17,
                       fontWeight: FontWeight.bold,
-                    ),
-                  ),
-                ),
-              ),
-              const SizedBox(height: 24),
-              const Row(
-                children: [
-                  Expanded(child: Divider(color: Color(0xFF3A3757))),
-                  Padding(
-                    padding: EdgeInsets.symmetric(horizontal: 12),
-                    child: Text(
-                      'OR',
-                      style: TextStyle(color: Color(0xFF8A87A3)),
-                    ),
-                  ),
-                  Expanded(child: Divider(color: Color(0xFF3A3757))),
-                ],
-              ),
-              const SizedBox(height: 24),
-              SizedBox(
-                width: double.infinity,
-                height: 56,
-                child: OutlinedButton(
-                  onPressed: () {
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(
-                        content: Text('Google Login coming soon!'),
-                        backgroundColor: Color(0xFFD4AF37),
-                      ),
-                    );
-                  },
-                  style: OutlinedButton.styleFrom(
-                    side: const BorderSide(color: Color(0xFF3A3757)),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(30),
-                    ),
-                  ),
-                  child: const Text(
-                    'Continue with Google',
-                    style: TextStyle(
-                      color: Colors.white,
-                      fontSize: 16,
-                      fontWeight: FontWeight.w600,
                     ),
                   ),
                 ),

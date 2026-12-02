@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'dart:math' as math;
-import 'login.dart';
+import 'login_screen.dart';
 
 class Onboarding3 extends StatelessWidget {
   const Onboarding3({super.key});
@@ -18,15 +18,15 @@ class Onboarding3 extends StatelessWidget {
                 padding: const EdgeInsets.symmetric(horizontal: 24),
                 child: Column(
                   children: [
-                    // === اوپر سے ONBOARDING 3 اور Skip دونوں ہٹا دیے ہیں ===
                     const SizedBox(height: 10),
 
                     // === بیچ والا بجٹ چارٹ - ویسا ہی ===
                     SizedBox(
-                      height: 280,
+                      height: 300,
                       width: double.infinity,
                       child: Stack(
                         alignment: Alignment.center,
+                        clipBehavior: Clip.none,
                         children: [
                           SizedBox(
                             width: 230, height: 230,
@@ -51,9 +51,11 @@ class Onboarding3 extends StatelessWidget {
                               ],
                             ),
                           ),
-                          Positioned(top: 24, left: 0, child: _budgetChip(Icons.notifications_none, 'Venue', '\$1,200')),
-                          Positioned(bottom: 26, right: 0, child: _budgetChip(Icons.calendar_month_outlined, 'Catering', '\$850', isGreen: true)),
-                          Positioned(bottom: 10, left: 6, child: _budgetChip(Icons.star_border, 'Decor', '\$400')),
+                          // Venue - اب سرکل سے ہٹ کر سائیڈ پر ہے، اوپر اور باہر
+                          Positioned(top: 12, left: -8, child: _budgetChip(Icons.notifications_none, 'Venue', '\$1,200')),
+                          Positioned(bottom: 26, right: -4, child: _budgetChip(Icons.calendar_month_outlined, 'Catering', '\$850', isGreen: true)),
+                          // Decor - اب سرکل سے ہٹ کر سائیڈ پر ہے، نیچے اور باہر
+                          Positioned(bottom: 6, left: -8, child: _budgetChip(Icons.star_border, 'Decor', '\$400')),
                           Positioned(
                             bottom: 76, left: 10,
                             child: Row(
@@ -85,8 +87,6 @@ class Onboarding3 extends StatelessWidget {
                     ),
                     const SizedBox(height: 28),
 
-                    // === بس یہی ایک بٹن ہے نیچے - Get Started ===
-                    // === اس پر کلک کرو گے تو اگلی سکرین (Login) پر چلے جاؤ گے ===
                     GestureDetector(
                       onTap: () {
                         Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => const LoginScreen()));

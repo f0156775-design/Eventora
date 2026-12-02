@@ -11,7 +11,6 @@ class _LoginScreenState extends State<LoginScreen> {
   final TextEditingController _emailController = TextEditingController();
   final TextEditingController _passwordController = TextEditingController();
   bool _isPasswordVisible = false;
-  bool _rememberMe = false;
 
   @override
   void dispose() {
@@ -31,10 +30,18 @@ class _LoginScreenState extends State<LoginScreen> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               const SizedBox(height: 10),
-              // Top Bar
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
+                  IconButton(
+                    onPressed: () {
+                      Navigator.pop(context);
+                    },
+                    icon: const Icon(
+                      Icons.arrow_back,
+                      color: Color(0xFF8A87A3),
+                    ),
+                  ),
                   const Text(
                     'EVENTORA',
                     style: TextStyle(
@@ -44,20 +51,9 @@ class _LoginScreenState extends State<LoginScreen> {
                       fontWeight: FontWeight.w300,
                     ),
                   ),
-                  IconButton(
-                    onPressed: () {
-                      Navigator.pop(context);
-                    },
-                    icon: const Icon(
-                      Icons.close,
-                      color: Color(0xFF8A87A3),
-                    ),
-                  ),
                 ],
               ),
               const SizedBox(height: 30),
-
-              // Title
               const Text(
                 'Welcome Back!',
                 style: TextStyle(
@@ -76,8 +72,6 @@ class _LoginScreenState extends State<LoginScreen> {
                 ),
               ),
               const SizedBox(height: 32),
-
-              // Email Field
               const Text(
                 'Email',
                 style: TextStyle(
@@ -107,8 +101,6 @@ class _LoginScreenState extends State<LoginScreen> {
                 ),
               ),
               const SizedBox(height: 20),
-
-              // Password Field
               const Text(
                 'Password',
                 style: TextStyle(
@@ -151,8 +143,6 @@ class _LoginScreenState extends State<LoginScreen> {
                 ),
               ),
               const SizedBox(height: 16),
-
-              // Remember Me + Forgot
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
@@ -162,10 +152,10 @@ class _LoginScreenState extends State<LoginScreen> {
                         width: 22,
                         height: 22,
                         child: Checkbox(
-                          value: _rememberMe,
+                          value: _isPasswordVisible,
                           onChanged: (value) {
                             setState(() {
-                              _rememberMe = value ?? false;
+                              _isPasswordVisible = value ?? false;
                             });
                           },
                           activeColor: const Color(0xFFD4AF37),
@@ -178,7 +168,7 @@ class _LoginScreenState extends State<LoginScreen> {
                       ),
                       const SizedBox(width: 8),
                       const Text(
-                        'Remember me',
+                        'Show Password',
                         style: TextStyle(
                           color: Color(0xFFB8B5D1),
                           fontSize: 13,
@@ -188,10 +178,10 @@ class _LoginScreenState extends State<LoginScreen> {
                   ),
                   TextButton(
                     onPressed: () {
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(
-                          content: Text('Forgot Password Screen is next!'),
-                          backgroundColor: Color(0xFFD4AF37),
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => const ForgotPasswordScreen(),
                         ),
                       );
                     },
@@ -206,8 +196,6 @@ class _LoginScreenState extends State<LoginScreen> {
                 ],
               ),
               const SizedBox(height: 24),
-
-              // Login Button
               SizedBox(
                 width: double.infinity,
                 height: 56,
@@ -224,10 +212,13 @@ class _LoginScreenState extends State<LoginScreen> {
                     } else {
                       ScaffoldMessenger.of(context).showSnackBar(
                         const SnackBar(
-                          content: Text('Login Successful! Home Screen is next!'),
+                          content: Text('Login Successful!'),
                           backgroundColor: Color(0xFFD4AF37),
                         ),
                       );
+                      Future.delayed(const Duration(seconds: 1), () {
+                        Navigator.pushReplacementNamed(context, '/home');
+                      });
                     }
                   },
                   style: ElevatedButton.styleFrom(
@@ -237,7 +228,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     ),
                   ),
                   child: const Text(
-                    'Login',
+                    'Get Started',
                     style: TextStyle(
                       color: Color(0xFF12101E),
                       fontSize: 17,
@@ -247,8 +238,6 @@ class _LoginScreenState extends State<LoginScreen> {
                 ),
               ),
               const SizedBox(height: 24),
-
-              // OR Divider
               const Row(
                 children: [
                   Expanded(child: Divider(color: Color(0xFF3A3757))),
@@ -263,8 +252,6 @@ class _LoginScreenState extends State<LoginScreen> {
                 ],
               ),
               const SizedBox(height: 24),
-
-              // Google Button
               SizedBox(
                 width: double.infinity,
                 height: 56,
@@ -293,39 +280,129 @@ class _LoginScreenState extends State<LoginScreen> {
                   ),
                 ),
               ),
-              const SizedBox(height: 28),
-
-              // Sign Up Link
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  const Text(
-                    "Don't have an account? ",
-                    style: TextStyle(color: Color(0xFFB8B5D1), fontSize: 14),
-                  ),
-                  GestureDetector(
-                    onTap: () {
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(
-                          content: Text('Sign Up Screen is next!'),
-                          backgroundColor: Color(0xFFD4AF37),
-                        ),
-                      );
-                    },
-                    child: const Text(
-                      'Sign Up',
-                      style: TextStyle(
-                        color: Color(0xFFD4AF37),
-                        fontSize: 14,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                  ),
-                ],
-              ),
               const SizedBox(height: 20),
             ],
           ),
+        ),
+      ),
+    );
+  }
+}
+
+class ForgotPasswordScreen extends StatefulWidget {
+  const ForgotPasswordScreen({super.key});
+
+  @override
+  State<ForgotPasswordScreen> createState() => _ForgotPasswordScreenState();
+}
+
+class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
+  final TextEditingController _resetEmailController = TextEditingController();
+
+  @override
+  void dispose() {
+    _resetEmailController.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: const Color(0xFF12101E),
+      appBar: AppBar(
+        backgroundColor: const Color(0xFF12101E),
+        leading: IconButton(
+          onPressed: () => Navigator.pop(context),
+          icon: const Icon(Icons.arrow_back, color: Colors.white),
+        ),
+        title: const Text(
+          'Forgot Password',
+          style: TextStyle(color: Colors.white, fontSize: 18),
+        ),
+      ),
+      body: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 28),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const SizedBox(height: 20),
+            const Text(
+              'Reset your password',
+              style: TextStyle(
+                color: Colors.white,
+                fontSize: 24,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+            const SizedBox(height: 10),
+            const Text(
+              'Enter your email and we will send you a link to reset your password.',
+              style: TextStyle(color: Color(0xFFB8B5D1), fontSize: 14, height: 1.5),
+            ),
+            const SizedBox(height: 30),
+            const Text(
+              'Email',
+              style: TextStyle(color: Colors.white, fontSize: 14, fontWeight: FontWeight.w600),
+            ),
+            const SizedBox(height: 10),
+            TextField(
+              controller: _resetEmailController,
+              keyboardType: TextInputType.emailAddress,
+              style: const TextStyle(color: Colors.white),
+              decoration: InputDecoration(
+                hintText: 'Enter your email',
+                hintStyle: const TextStyle(color: Color(0xFF8A87A3)),
+                prefixIcon: const Icon(Icons.email_outlined, color: Color(0xFF8A87A3)),
+                filled: true,
+                fillColor: const Color(0xFF1E1B33),
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(16),
+                  borderSide: BorderSide.none,
+                ),
+              ),
+            ),
+            const SizedBox(height: 30),
+            SizedBox(
+              width: double.infinity,
+              height: 56,
+              child: ElevatedButton(
+                onPressed: () {
+                  if (_resetEmailController.text.isEmpty) {
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      const SnackBar(
+                        content: Text('Please enter your email'),
+                        backgroundColor: Colors.redAccent,
+                      ),
+                    );
+                  } else {
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      const SnackBar(
+                        content: Text('Reset link sent to your email!'),
+                        backgroundColor: Color(0xFFD4AF37),
+                      ),
+                    );
+                    Future.delayed(const Duration(seconds: 1), () {
+                      Navigator.pop(context);
+                    });
+                  }
+                },
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: const Color(0xFFD4AF37),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(30),
+                  ),
+                ),
+                child: const Text(
+                  'Send Reset Link',
+                  style: TextStyle(
+                    color: Color(0xFF12101E),
+                    fontSize: 16,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+              ),
+            ),
+          ],
         ),
       ),
     );

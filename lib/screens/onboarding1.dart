@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'onboarding2.dart';
-import 'login.dart';
+import 'login_screen.dart';
 
 class Onboarding1 extends StatelessWidget {
   const Onboarding1({super.key});

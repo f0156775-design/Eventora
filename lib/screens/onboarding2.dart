@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'login.dart';
+import 'login_screen.dart';
 import 'onboarding3.dart';
 class Onboarding2 extends StatelessWidget {
   const Onboarding2({super.key});
@@ -9,7 +9,6 @@ class Onboarding2 extends StatelessWidget {
     return Scaffold(
       backgroundColor: const Color(0xFF171021),
       body: SafeArea(
-        // === بس یہ SingleChildScrollView لگایا ہے، تاکہ Overflow نہ آئے ===
         child: SingleChildScrollView(
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 24),
@@ -26,9 +25,21 @@ class Onboarding2 extends StatelessWidget {
                     Container(width: 70, height: 5, decoration: BoxDecoration(color: Colors.white24, borderRadius: BorderRadius.circular(10))),
                   ],
                 ),
-                const SizedBox(height: 18),
+                const SizedBox(height: 22),
 
-                // کارڈ - اب تھوڑا اور چھوٹا کر دیا ہے 290 سے 250
+                // ======== اوپر والے آئیکن اب ایک لائن میں - یہاں سے فکس کیا ہے ========
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    _topIcon(Icons.send),
+                    _topIcon(Icons.mail_outline),
+                    _topIcon(Icons.calendar_month_outlined),
+                    _topIcon(Icons.account_circle_outlined),
+                  ],
+                ),
+                const SizedBox(height: 14),
+
+                // ======== کارڈ - اب اس کے اوپر کوئی آئیکن نہیں ٹکرائے گا ========
                 SizedBox(
                   height: 250,
                   width: double.infinity,
@@ -65,10 +76,6 @@ class Onboarding2 extends StatelessWidget {
                           ),
                         ),
                       ),
-                      const Positioned(left: 18, top: 0, child: Icon(Icons.send, color: Color(0xFFD9B45B), size: 30)),
-                      const Positioned(left: 105, top: -6, child: Icon(Icons.mail_outline, color: Color(0xFFD9B45B), size: 26)),
-                      const Positioned(left: 150, top: 6, child: Icon(Icons.calendar_month_outlined, color: Color(0xFFD9B45B), size: 28)),
-                      const Positioned(right: 35, top: 10, child: Icon(Icons.account_circle_outlined, color: Color(0xFFD9B45B), size: 30)),
                     ],
                   ),
                 ),
@@ -115,7 +122,7 @@ class Onboarding2 extends StatelessWidget {
                     ),
                     GestureDetector(
                       onTap: () {
-Navigator.push(context, MaterialPageRoute(builder: (context) => const Onboarding3()));
+                        Navigator.push(context, MaterialPageRoute(builder: (context) => const Onboarding3()));
                       },
                       child: Container(
                         padding: const EdgeInsets.symmetric(horizontal: 38, vertical: 12),
@@ -140,6 +147,23 @@ Navigator.push(context, MaterialPageRoute(builder: (context) => const Onboarding
           ),
         ),
       ),
+    );
+  }
+
+  // اوپر والی ایک لائن والے آئیکن کا ڈیزائن
+  Widget _topIcon(IconData icon) {
+    return Container(
+      width: 52,
+      height: 52,
+      decoration: BoxDecoration(
+        color: const Color(0xFF2A2138),
+        shape: BoxShape.circle,
+        border: Border.all(color: Colors.white12),
+        boxShadow: [
+          BoxShadow(color: Colors.black.withOpacity(0.25), blurRadius: 8, offset: const Offset(0, 3)),
+        ],
+      ),
+      child: Icon(icon, color: const Color(0xFFD9B45B), size: 24),
     );
   }
 
